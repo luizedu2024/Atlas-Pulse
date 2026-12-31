@@ -1,0 +1,40 @@
+.finance { max-width: 1080px; margin: auto; overflow-wrap: anywhere; }
+.fin-row, .finance nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.finance h1 { margin: 0; }
+.finance nav { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+.finance nav a { padding: 12px 16px; border-radius: 8px; color: var(--muted); text-align: center; flex: 1; }
+.finance nav [aria-current] { background: var(--primary); color: var(--bg); font-weight: 700; }
+.finance .period { margin: 20px auto; max-width: 400px; flex-wrap: nowrap; }
+.period form { flex: 1; min-width: 0; flex-wrap: nowrap; }
+.period input { min-width: 0; }
+.finance .totals { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; }
+.totals article { color: var(--muted); }
+.totals .result { background: linear-gradient(120deg,#0c3348,#0c1b33); color: var(--text); }
+.totals strong { display: block; margin-top: 10px; font-size: clamp(1rem,2vw,1.65rem); }
+.finance .inflow { color: var(--green); }
+.finance .outflow, .finance .errorlist { color: #ff8898; }
+.finance .transfer { padding: 6px 0 6px 14px; border-left: 3px solid var(--primary); line-height: 1.5; }
+.finance summary { cursor: pointer; color: var(--primary); }
+.new-entry summary { font-weight: 700; }
+.new-entry form { margin-top: 20px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); align-items: end; }
+.new-entry input, .new-entry select { margin-top: 6px; min-width: 0; max-width: 100%; }
+.finance small { color: var(--muted); }
+.ledger article { display: grid; grid-template-columns: 1fr auto minmax(90px,auto); gap: 12px; align-items: center; padding: 14px 0; }
+.ledger article + article { border-top: 1px solid var(--line); }
+.ledger b { display: block; margin: 5px 0; }
+.ledger details { font-size: .9rem; text-align: right; }
+.ledger details[open] { grid-column: 1/-1; }
+.ledger button { margin-top: 8px; }
+@media (max-width: 860px) {
+  .shell { padding: 14px; }
+  .sidebar { padding: 12px; gap: 8px; }
+  .sidebar nav { display: flex; flex-wrap: wrap; gap: 2px; }
+  .sidebar small, .brand img { display: none; }
+  .topbar { flex-wrap: wrap; overflow-wrap: anywhere; padding: 10px; }
+  .finance nav { width: 100%; }
+  .finance .totals { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .finance .result, .ledger details { grid-column: 1/-1; }
+  .finance .result strong { font-size: 1.7rem; }
+  .finance .panel { padding: 12px; }
+  .ledger article { grid-template-columns: 1fr minmax(0,max-content); }
+}

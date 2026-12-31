@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "api",
     "core",
     "crm",
+    "finance",
 ]
 
 MIDDLEWARE = [

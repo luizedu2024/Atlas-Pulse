@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/finance.css' %}">{% endblock %}
+{% block content %}
+{% language "pt-br" %}
+<section class="finance" lang="pt-BR">
+  <header class="fin-row">
+    <h1>Financeiro</h1>
+    <nav aria-label="Visão financeira">
+      {% if is_admin %}
+        <a href="?scope=corporate&amp;month={{ month }}" {% if scope == 'corporate' %}aria-current="page"{% endif %}>Corporativa</a>
+      {% endif %}
+      <a href="?scope=personal&amp;month={{ month }}" {% if scope == 'personal' %}aria-current="page"{% endif %}>Pessoal</a>
+    </nav>
+  </header>
+  <div class="fin-row period">
+    {% if previous_month %}<a class="button" aria-label="Mês anterior" href="?scope={{ scope }}&amp;month={{ previous_month }}">←</a>{% endif %}
+    <form class="fin-row">
+      <input type="hidden" name="scope" value="{{ scope }}">
+      <input type="month" aria-label="Mês" name="month" required value="{{ month }}">
+      <button>Ver</button>
+    </form>
+    {% if next_month %}<a class="button" aria-label="Próximo mês" href="?scope={{ scope }}&amp;month={{ next_month }}">→</a>{% endif %}
+  </div>
+  <div class="totals">
+    <article class="panel result">
+      {% if scope == 'corporate' %}Resultado após pró-labore{% else %}Saldo do mês{% endif %}
+      <strong class="{% if balance < 0 %}outflow{% endif %}">R$ {{ balance|floatformat:"2g" }}</strong>
+    </article>
+    <article class="panel">Entradas<strong class="inflow">R$ {{ income|floatformat:"2g" }}</strong></article>
+    <article class="panel">Saídas<strong class="outflow">R$ {{ expenses|floatformat:"2g" }}</strong></article>
+  </div>
+  <p class="transfer">Pró-labore de <b>R$ {{ prolabore_total|floatformat:"2g" }}</b> já incluído nas {% if scope == 'corporate' %}saídas da empresa{% else %}suas entradas pessoais{% endif %}.</p>
+  <details class="panel new-entry" {% if form.errors %}open{% endif %}>
+    <summary>+ Novo lançamento</summary>
+    <form method="post" action="?scope={{ scope }}&amp;month={{ month }}&amp;org={{ request.organization.pk }}">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form.hidden_fields %}{{ field }}{{ field.errors }}{% endfor %}
+      {% for field in form.visible_fields %}
+        <div data-field="{{ field.name }}">
+          {{ field.label_tag }}{{ field.errors }}{{ field }}
+          {% if field.name == 'recipient' %}<small>O mesmo valor entra na visão pessoal do beneficiário.</small>{% endif %}
+        </div>
+      {% endfor %}
+      <button class="primary">Salvar lançamento</button>
+    </form>
+  </details>
+  <h2>Lançamentos</h2>
+  <div class="panel ledger">
+    {% for entry in entries %}
+      <article>
+        <div>
+          <small>{{ entry.date|date:"d/m" }} · {{ entry.get_kind_display }}</small>
+          <b>{{ entry.description }}</b>
+          {% if entry.kind == 'prolabore' and scope == 'corporate' %}<small>{{ entry.owner }}</small>{% endif %}
+        </div>
+        <strong class="{% if entry.is_income %}inflow{% else %}outflow{% endif %}">{% if entry.is_income %}+{% else %}−{% endif %} R$ {{ entry.amount|floatformat:"2g" }}</strong>
+        {% if scope == 'corporate' or entry.kind != 'prolabore' %}
+          <details>
+            <summary>Estornar</summary>
+            <form method="post" action="{% url 'finance_void' entry.pk %}?scope={{ scope }}&amp;month={{ month }}&amp;org={{ request.organization.pk }}">
+              {% csrf_token %}
+              {% if entry.kind == 'prolabore' %}<p>O estorno afeta as duas visões.</p>{% endif %}
+              <button>Confirmar estorno</button>
+            </form>
+          </details>
+        {% endif %}
+      </article>
+    {% empty %}Nenhum lançamento neste mês.{% endfor %}
+  </div>
+</section>
+<script>
+  const recipient = document.querySelector('[data-field="recipient"]');
+  if (recipient) {
+    const kind = document.querySelector('[name="kind"]');
+    function updateRecipient() {
+      recipient.hidden = kind.value !== 'prolabore';
+      recipient.querySelector('select').disabled = recipient.hidden;
+    }
+    kind.addEventListener('change', updateRecipient);
+    updateRecipient();
+  }
+</script>
+{% endlanguage %}
+{% endblock %}

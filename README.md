@@ -27,6 +27,14 @@ Run `python manage.py migrate` after upgrading. Sign in, select an organization 
 
 Create a contact, then link a deal to that contact. Track its value in Brazilian reais (BRL), set the next follow-up date and add timestamped notes. Move the deal from lead to qualified to proposal, then mark it won or lost.
 
+## Monthly finances
+
+Open `/finance/` and choose a month. Administrators can manage the active organization's corporate ledger. Each member has a private personal ledger for that organization. Record income and expenses manually in Brazilian reais (BRL).
+
+An administrator records a pró-labore payment once and selects the recipient. The same payment appears as a corporate expense and as personal income for that member. Void the original payment to remove its effect from both balances.
+
+The ledger imposes no pró-labore cap, calculates no taxes and has no bank integration. Winning a CRM deal does not automatically record income.
+
 ## Stack
 
 - Django, Django REST Framework, Channels

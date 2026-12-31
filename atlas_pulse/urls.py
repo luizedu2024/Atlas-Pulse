@@ -16,6 +16,7 @@ urlpatterns = [
     path("verify-email-required/", account_views.verify_email_required, name="verify_email_required"),
     path("onboarding/", account_views.onboarding, name="onboarding"),
     path("profile/", account_views.profile, name="profile"),
+    path("finance/", include("finance.urls")),
     path("crm/", include("crm.urls")),
     path("devices/", include("devices.urls")),
     path("alerts/", include("alerts.urls")),
