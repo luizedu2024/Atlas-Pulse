@@ -27,9 +27,6 @@
 .ledger button { margin-top: 8px; }
 @media (max-width: 860px) {
   .shell { padding: 14px; }
-  .sidebar { padding: 12px; gap: 8px; }
-  .sidebar nav { display: flex; flex-wrap: wrap; gap: 2px; }
-  .sidebar small, .brand img { display: none; }
   .topbar { flex-wrap: wrap; overflow-wrap: anywhere; padding: 10px; }
   .finance nav { width: 100%; }
   .finance .totals { grid-template-columns: repeat(2,minmax(0,1fr)); }

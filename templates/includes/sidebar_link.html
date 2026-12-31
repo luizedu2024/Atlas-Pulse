@@ -1,0 +1,5 @@
+<a href="{% url route %}" aria-label="{{ label }}" title="{{ label }}"
+   {% if request.resolver_match.url_name == route %}aria-current="page"{% endif %}>
+  {% include "includes/sidebar_icon.html" with icon=route %}
+  <span>{{ label }}</span>
+</a>

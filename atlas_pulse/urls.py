@@ -17,6 +17,7 @@ urlpatterns = [
     path("onboarding/", account_views.onboarding, name="onboarding"),
     path("profile/", account_views.profile, name="profile"),
     path("finance/", include("finance.urls")),
+    path("health/", include("health.urls")),
     path("crm/", include("crm.urls")),
     path("devices/", include("devices.urls")),
     path("alerts/", include("alerts.urls")),

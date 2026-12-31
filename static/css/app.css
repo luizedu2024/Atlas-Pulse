@@ -2,6 +2,7 @@
   color-scheme: dark;
   --bg: #050914;
   --bg-soft: #08111f;
+  --sidebar-width: 256px;
   --sidebar: rgba(7, 14, 27, .96);
   --panel: rgba(12, 23, 40, .9);
   --panel-strong: #101d31;
@@ -33,14 +34,14 @@ button:hover, .button:hover { border-color: rgba(8, 189, 242, .45); transform: t
 .primary { background: linear-gradient(135deg, var(--primary), var(--primary-strong)); border-color: rgba(8, 189, 242, .7); color: white; }
 .danger { background: var(--critical); border-color: var(--critical); color: white; }
 .wide { width: 100%; margin-top: 10px; }
-.sidebar { position: fixed; inset: 0 auto 0 0; width: 256px; background: var(--sidebar); border-right: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 24px; box-shadow: var(--shadow); backdrop-filter: blur(18px); }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar-width); overflow-y: auto; background: var(--sidebar); border-right: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 24px; box-shadow: var(--shadow); backdrop-filter: blur(18px); }
 .brand { display: grid; gap: 10px; font-size: 21px; font-weight: 800; text-transform: uppercase; }
 .brand img { width: 120px; max-width: 100%; display: block; filter: drop-shadow(0 12px 26px rgba(8, 189, 242, .28)); }
 .sidebar nav { display: grid; gap: 8px; }
-.sidebar nav a { padding: 11px 12px; color: var(--muted); border: 1px solid transparent; border-radius: 8px; }
+.sidebar nav a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; color: var(--muted); border: 1px solid transparent; border-radius: 8px; }
 .sidebar nav a:hover { background: rgba(8, 189, 242, .08); border-color: var(--line); color: var(--text); }
 .sidebar small { margin-top: auto; color: var(--muted); }
-.shell { margin-left: 256px; min-height: 100vh; padding: 28px; }
+.shell { margin-left: var(--sidebar-width); min-height: 100vh; padding: 28px; }
 .topbar { display: flex; align-items: center; gap: 14px; min-height: 64px; border: 1px solid var(--line); margin: 0 0 24px; padding: 0 18px; background: rgba(8, 17, 31, .78); border-radius: 8px; backdrop-filter: blur(18px); }
 .spacer { flex: 1; }
 .org-switcher { position: relative; }
@@ -82,10 +83,29 @@ textarea { min-height: 110px; }
 .landing p { max-width: 720px; }
 .eyebrow { color: var(--green); text-transform: uppercase; font-size: 13px; font-weight: 900; }
 .actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+.sidebar-header { display: flex; align-items: center; justify-content: space-between; }
+#sidebar-toggle { padding: 0; width: 40px; flex: none; }
+#sidebar-toggle[hidden] { display: none; }
+.sidebar nav a[aria-current] { color: var(--primary); border-color: var(--line); background: rgba(8, 189, 242, .12); }
+.sidebar :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.sidebar-collapsed #sidebar-toggle svg { transform: rotate(180deg); }
+@media (width > 860px) {
+  .sidebar-collapsed { --sidebar-width: 76px; }
+  .sidebar-collapsed .sidebar { padding-inline: 12px; backdrop-filter: none; z-index: 2; }
+  .sidebar-collapsed .sidebar-header { flex-direction: column; gap: 12px; }
+  .sidebar-collapsed .sidebar span, .sidebar-collapsed .sidebar small { display: none; }
+  .sidebar-collapsed .sidebar nav a { justify-content: center; padding-inline: 0; }
+  .sidebar-collapsed .sidebar nav a:focus-visible span {
+    display: block; position: fixed; left: 80px; padding: 8px 12px;
+    background: var(--panel-strong); color: var(--text); border-radius: 6px;
+  }
+}
 @media (max-width: 860px) {
-  .sidebar { position: static; width: auto; }
-  .brand { grid-template-columns: auto 1fr; align-items: center; }
-  .brand img { width: 74px; }
+  .sidebar { position: static; width: auto; padding: 12px; gap: 8px; }
+  .sidebar small, .sidebar .brand img, .sidebar-collapsed .sidebar nav { display: none; }
+  .sidebar nav { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 4px; }
+  #sidebar-toggle svg { transform: rotate(90deg); }
+  .sidebar-collapsed #sidebar-toggle svg { transform: rotate(-90deg); }
   .shell { margin: 0; }
   .auth-page { grid-template-columns: 1fr; }
   .metrics, .grid-two { grid-template-columns: 1fr; }

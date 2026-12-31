@@ -7,22 +7,29 @@
   <title>Atlas Pulse</title>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   {% block styles %}{% endblock %}
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="{% static 'js/sidebar.js' %}"></script>
 </head>
 <body>
   <aside class="sidebar">
-    <a class="brand" href="{% url 'dashboard' %}">
-      <img src="{% static 'img/atlas-pulse-logo.png' %}" alt="Atlas Pulse">
-      <span>Atlas Pulse</span>
-    </a>
-    <nav>
-      <a href="{% url 'dashboard' %}">Overview</a>
-      <a href="{% url 'crm' %}">CRM</a>
-      <a href="{% url 'finance' %}">Financeiro</a>
-      <a href="{% url 'device_list' %}">Devices</a>
-      <a href="{% url 'alert_list' %}">Alerts</a>
-      <a href="{% url 'invite_user' %}">Users</a>
-      <a href="{% url 'profile' %}">Settings</a>
+    <div class="sidebar-header">
+      <a class="brand" href="{% url 'dashboard' %}" aria-label="Atlas Pulse">
+        <img src="{% static 'img/atlas-pulse-logo.png' %}" alt="">
+        <span>Atlas Pulse</span>
+      </a>
+      <button type="button" id="sidebar-toggle" aria-controls="sidebar-nav"
+              aria-expanded="true" aria-label="Recolher menu" hidden>
+        {% include "includes/sidebar_icon.html" with icon="toggle" %}
+      </button>
+    </div>
+    <nav id="sidebar-nav" aria-label="Principal">
+      {% include "includes/sidebar_link.html" with route="dashboard" label="Overview" %}
+      {% include "includes/sidebar_link.html" with route="crm" label="CRM" %}
+      {% include "includes/sidebar_link.html" with route="finance" label="Financeiro" %}
+      {% include "includes/sidebar_link.html" with route="health" label="Saúde" %}
+      {% include "includes/sidebar_link.html" with route="device_list" label="Devices" %}
+      {% include "includes/sidebar_link.html" with route="alert_list" label="Alerts" %}
+      {% include "includes/sidebar_link.html" with route="invite_user" label="Users" %}
+      {% include "includes/sidebar_link.html" with route="profile" label="Settings" %}
     </nav>
     <small>Industrial IoT Operations</small>
   </aside>

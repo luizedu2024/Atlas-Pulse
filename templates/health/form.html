@@ -1,0 +1,28 @@
+<details class="health-form" id="form-{{ section }}" {% if editing or form.errors %}open{% endif %}>
+  <summary>{% if editing %}Editar{% else %}+ Novo{% endif %} {{ section }}</summary>
+  <form method="post" action="{{ action }}?org={{ request.organization.pk }}&amp;day={{ day }}#form-{{ section }}">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form.hidden_fields %}{{ field }}{{ field.errors }}{% endfor %}
+    {% for field in form.visible_fields %}
+      {% if field.name == 'weekdays' %}
+        <fieldset>
+          <legend>Repetir toda semana</legend>
+          {{ field.errors }}{{ field }}
+        </fieldset>
+      {% else %}
+        <div data-field="{{ field.name }}">
+          {{ field.label_tag }}{{ field.errors }}{{ field }}
+          {% if field.name == 'time' %}<small>Para vários horários no mesmo dia, crie um registro por horário.</small>{% endif %}
+          {% if field.name == 'description' and form.kind %}<small>Para treinos, inclua a academia, os exercícios e as séries.</small>{% endif %}
+          {% if field.help_text %}<small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
+          {% if field.name == 'menu' and not menus %}<small>Cadastre uma opção em <a href="#cardapios">Cardápios</a>.</small>{% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+    <div class="health-row">
+      <button>Salvar {{ section }}</button>
+      {% if editing %}<a href="{% url 'health' %}?day={{ day }}">Cancelar</a>{% endif %}
+    </div>
+  </form>
+</details>

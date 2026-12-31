@@ -30,9 +30,6 @@
 .crm .errorlist { color: var(--critical); }
 @media (max-width: 700px) {
   .shell { padding: 14px; }
-  .sidebar { padding: 12px; gap: 8px; }
-  .sidebar nav { display: flex; overflow-x: auto; }
-  .sidebar small, .brand img { display: none; }
   .topbar { flex-wrap: wrap; overflow-wrap: anywhere; padding: 10px; }
   .crm .pipeline { grid-template-columns: 1fr; }
 }
