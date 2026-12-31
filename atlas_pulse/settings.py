@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "audit",
     "api",
     "core",
+    "crm",
 ]
 
 MIDDLEWARE = [

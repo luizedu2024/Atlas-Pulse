@@ -21,6 +21,12 @@ Public Identity + Private Organizations + Isolated Industrial Data
 
 Users can register publicly, verify their email, create an organization, accept invitations and switch between organizations. Devices, gateways, telemetry, alerts and automations are always scoped to the active organization.
 
+## Sales CRM
+
+Run `python manage.py migrate` after upgrading. Sign in, select an organization and open **CRM** at `/crm/`. Contacts, deals and notes belong to the active organization. Members with the Viewer role have read-only access.
+
+Create a contact, then link a deal to that contact. Track its value in Brazilian reais (BRL), set the next follow-up date and add timestamped notes. Move the deal from lead to qualified to proposal, then mark it won or lost.
+
 ## Stack
 
 - Django, Django REST Framework, Channels

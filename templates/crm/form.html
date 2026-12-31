@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/crm.css' %}">{% endblock %}
+{% block content %}
+<section class="crm record" lang="pt-BR">
+  <a href="{% url 'crm' %}">← Funil de vendas</a>
+  <h1>{{ title }}</h1>
+  <form method="post" action="?org={{ request.organization.pk }}" class="panel">
+    {% csrf_token %}
+    <fieldset {% if not can_edit %}disabled{% endif %}>
+      {{ form.as_p }}
+    </fieldset>
+    {% if can_edit %}<button class="primary">Salvar</button>{% endif %}
+  </form>
+  {% if notes %}
+    <h2>Histórico de interações</h2>
+    {% for note in notes %}
+      <article class="panel">
+        <small>{{ note.created_at|date:"d/m/Y H:i" }} · {{ note.author }}</small>
+        {{ note.body|linebreaksbr }}
+      </article>
+    {% endfor %}
+  {% endif %}
+</section>
+{% endblock %}
