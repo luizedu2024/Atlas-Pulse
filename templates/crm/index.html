@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/crm.css' %}">{% endblock %}
+{% block content %}
+{% language "pt-br" %}
+<section class="crm" lang="pt-BR">
+  <header class="page-heading">
+    <div><small>CRM / COMERCIAL</small><h1>Funil de vendas</h1></div>
+    {% if can_edit %}
+      <div class="actions">
+        <a class="button" href="{% url 'contact_create' %}">+ Contato</a>
+        {% if contacts or q %}<a class="button primary" href="{% url 'deal_create' %}">+ Oportunidade</a>{% endif %}
+      </div>
+    {% endif %}
+  </header>
+  <form class="actions" role="search">
+    <input type="search" name="q" value="{{ q }}" aria-label="Buscar no CRM" placeholder="Contato, empresa ou oportunidade">
+    <button>Buscar</button>
+    {% if q %}<a href="{% url 'crm' %}">Limpar</a>{% endif %}
+    <a href="#contacts">Contatos ↓</a>
+  </form>
+  <div class="summary">
+    <article class="panel">Em aberto<strong>R$ {{ open_total|floatformat:"2g" }}</strong></article>
+    <article class="panel">Vendas ganhas<strong>R$ {{ won_total|floatformat:"2g" }}</strong></article>
+    <article class="panel">Hoje ou em atraso<strong>{{ due_count }}</strong></article>
+  </div>
+  {% if not contacts and not q %}
+    <div class="panel">{% if can_edit %}Cadastre o primeiro contato para abrir uma oportunidade.{% else %}Nenhum contato cadastrado.{% endif %}</div>
+  {% else %}
+    <div class="pipeline">
+      {% for column in columns %}
+        <section class="lane {{ column.key }}">
+          <h2>{{ column.label }} <span>{{ column.deals|length }}</span></h2>
+          <small>R$ {{ column.total|floatformat:"2g" }}</small>
+          {% for deal in column.deals %}
+            <a class="panel" href="{% url 'deal_edit' deal.pk %}">
+              <b>{{ deal.title }}</b>
+              <span>{{ deal.contact.name }}{% if deal.contact.company %} · {{ deal.contact.company }}{% endif %}</span>
+              <strong>R$ {{ deal.value|floatformat:"2g" }}</strong>
+              {% if deal.next_follow_up and column.key != "won" and column.key != "lost" %}
+                <small>{% if deal.next_follow_up < today %}<em>Em atraso</em>{% elif deal.next_follow_up == today %}<em>Hoje</em>{% else %}Retorno{% endif %} · {{ deal.next_follow_up|date:"d/m/Y" }}</small>
+              {% endif %}
+            </a>
+          {% empty %}<p class="muted">Sem oportunidades</p>{% endfor %}
+        </section>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <h2 id="contacts">Contatos</h2>
+  <div class="directory">
+    {% for contact in contacts %}
+      <article class="panel">
+        <a href="{% url 'contact_edit' contact.pk %}"><b>{{ contact.name }}</b> ↗</a>
+        <span>{{ contact.company }}</span>
+        {% if contact.email %}<a href="mailto:{{ contact.email }}">{{ contact.email }}</a>{% endif %}
+        {% if contact.phone %}<a href="tel:{{ contact.phone }}">{{ contact.phone }}</a>{% endif %}
+      </article>
+    {% empty %}<p class="muted">Nenhum contato encontrado.</p>{% endfor %}
+  </div>
+</section>
+{% endlanguage %}
+{% endblock %}

@@ -1,0 +1,35 @@
+.crm { overflow-wrap: anywhere; }
+.crm small, .crm a:hover { color: var(--primary); }
+.crm .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.crm .actions input { flex: 1 1 220px; min-width: 0; }
+.crm .page-heading { flex-wrap: wrap; }
+.crm .summary, .crm .directory, .crm .pipeline {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+.crm .summary { color: var(--muted); }
+.crm .summary strong { display: block; margin-top: 8px; font-size: 1.45rem; color: var(--text); }
+.crm .summary article:nth-child(2) strong { color: var(--green); }
+.crm .summary article:last-child strong, .crm em { color: var(--warning); }
+.crm .pipeline { grid-template-columns: repeat(5, minmax(176px, 1fr)); overflow-x: auto; padding-bottom: 16px; }
+.crm .lane { border-top: 3px solid var(--primary); }
+.crm .qualified { border-color: #828cff; }
+.crm .proposal { border-color: var(--warning); }
+.crm .won { border-color: var(--green); }
+.crm .lost { border-color: var(--critical); }
+.crm .lane h2 { font-size: 1rem; margin-bottom: 6px; }
+.crm .lane h2 span { float: right; }
+.crm span { color: var(--muted); font-size: .9rem; }
+.crm .lane .panel, .crm article.panel { display: grid; gap: 8px; align-content: start; }
+.crm .lane .panel, .crm.record article { margin-top: 12px; }
+.crm .lane a:hover { border-color: var(--primary); }
+.crm.record { max-width: 660px; margin: auto; }
+.crm fieldset { border: 0; padding: 0; min-width: 0; }
+.crm .errorlist { color: var(--critical); }
+@media (max-width: 700px) {
+  .shell { padding: 14px; }
+  .topbar { flex-wrap: wrap; overflow-wrap: anywhere; padding: 10px; }
+  .crm .pipeline { grid-template-columns: 1fr; }
+}
